@@ -29,7 +29,7 @@
     "directory": "packages/theming"
   },
   "dependencies": {
-    "@sap-theming/theming-base-content": "11.36.4",
+    "@sap-theming/theming-base-content": "11.36.5",
     "@ui5/webcomponents-base": "2.29.0"
   },
   "devDependencies": {
