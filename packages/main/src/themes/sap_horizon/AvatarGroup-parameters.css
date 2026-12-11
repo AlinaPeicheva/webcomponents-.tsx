@@ -1,0 +1,10 @@
+@import "../base/AvatarGroup-parameters.css";
+
+:host {
+	/* Context-aware border-radius - dynamically set based on avatar size (height / 2) */
+	--_ui5_avatar_group_focus_border_radius_xs: 1rem; /* 2rem / 2 */
+	--_ui5_avatar_group_focus_border_radius_s: 1.5rem; /* 3rem / 2 */
+	--_ui5_avatar_group_focus_border_radius_m: 2rem; /* 4rem / 2 */
+	--_ui5_avatar_group_focus_border_radius_l: 2.5rem; /* 5rem / 2 */
+	--_ui5_avatar_group_focus_border_radius_xl: 3.5rem; /* 7rem / 2 */
+}

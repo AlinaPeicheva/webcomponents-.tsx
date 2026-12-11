@@ -1,0 +1,58 @@
+body {
+	background-color: var(--sapBackgroundColor);
+}
+
+.pageContainer {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	padding: 1rem;
+}
+
+h1 {
+	color: var(--sapGroup_TitleTextColor);
+	font-size: var(--sapFontHeader5Size);
+	font-family: var(--sapFontHeaderFamily);
+}
+
+.popoverSettings div {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.popoverOpenerContainer {
+	flex: 0 0 auto;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 200px;
+}
+
+.bigOpenerSection {
+	display: flex;
+	gap: 4rem;
+	align-items: flex-start;
+	padding: 1rem 0;
+}
+
+.bigOpenerCase {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.bigOpenerLabel {
+	margin: 0;
+	font-family: var(--sapFontFamily);
+	font-weight: bold;
+	color: var(--sapTextColor);
+}
+
+.bigOpenerHint {
+	margin: 0;
+	font-family: var(--sapFontFamily);
+	font-size: var(--sapFontSmallSize);
+	color: var(--sapContent_LabelColor);
+}

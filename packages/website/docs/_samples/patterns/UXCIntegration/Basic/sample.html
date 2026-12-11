@@ -1,0 +1,646 @@
+<!-- playground-fold -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample</title>
+	<link rel="stylesheet" href="./main.css">
+	<style>
+		.ui5-user-settings-appearance-view-additional-content-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 0.5rem;
+			width: 100%;
+		}
+		.ui5-user-settings-appearance-view-additional-content-description {
+			display: block;
+			color: var(--sapContent_LabelColor);
+			font-size: var(--sapFontSmallSize);
+		}
+	</style>
+</head>
+
+<body style="background-color: var(--sapBackgroundColor); height: 50rem;">
+    <!-- playground-fold-end -->
+    <ui5-navigation-layout id="navigation-layout">
+        <ui5-shellbar slot="header" id="shellbar"
+            notifications-count="10" show-notifications show-product-switch >
+			<ui5-shellbar-branding slot="branding">
+				VEGA CRM
+				<img slot="logo" src="../assets/images/sap-logo-svg.svg" />
+			</ui5-shellbar-branding>
+            <ui5-button id="menu-button" icon="menu2" slot="startButton" tooltip="Toggle side navigation"></ui5-button>
+            <ui5-tag design="Set2" color-scheme="7" slot="content" data-hide-order="2">Trial</ui5-tag>
+            <ui5-text slot="content" data-hide-order="1">30 days remaining</ui5-text>
+
+            <ui5-shellbar-spacer slot="content"></ui5-shellbar-spacer>
+
+            <ui5-toggle-button icon="sap-icon://da" design="Transparent" slot="assistant"></ui5-toggle-button>
+
+			<ui5-shellbar-search slot="searchField" id="search-scope" scope-value="all" show-clear-icon placeholder="Search Apps, Products">
+				<ui5-search-scope text="All" value="all" slot="scopes"></ui5-search-scope>
+				<ui5-search-scope text="Apps" value="apps" slot="scopes"></ui5-search-scope>
+				<ui5-search-scope text="Products" value="products" slot="scopes"></ui5-search-scope>
+			</ui5-shellbar-search>
+
+            <ui5-shellbar-item icon="sys-help" text="Help"></ui5-shellbar-item>
+            <ui5-avatar slot="profile">
+                <img src="../assets/images/avatars/man_avatar_3.png" />
+            </ui5-avatar>
+        </ui5-shellbar>
+
+		<ui5-user-menu id="userMenu" show-manage-account show-other-accounts show-edit-accounts show-edit-button>
+			<ui5-user-menu-account slot="accounts"
+								   avatar-src="../assets/images/avatars/man_avatar_3.png"
+								   title-text="Alain Chevalier 1"
+								   subtitle-text="alian.chevalier@sap.com"
+								   description="Delivery Manager, SAP SE"
+								   selected>
+			</ui5-user-menu-account>
+			<ui5-user-menu-account slot="accounts"
+								   avatar-initials="SD"
+								   title-text="John Walker"
+								   subtitle-text="john.walker@sap.com"
+								   description="Project Manager">
+			</ui5-user-menu-account>
+			<ui5-user-menu-account slot="accounts"
+								   avatar-initials="DS"
+								   title-text="David Wilson"
+								   subtitle-text="david.wilson@sap.com"
+								   description="Project Manager">
+			</ui5-user-menu-account>
+			<ui5-user-menu-item icon="action-settings" text="Setting" data-id="setting"></ui5-user-menu-item>
+			<ui5-user-menu-item icon="official-service" text="Legal Information">
+				<ui5-user-menu-item text="Terms of Use" data-id="terms-of-use"></ui5-user-menu-item>
+				<ui5-user-menu-item text="Private Policy" data-id="privacy-policy"></ui5-user-menu-item>
+			</ui5-user-menu-item>
+			<ui5-user-menu-item icon="message-information" text="About" data-id="about"></ui5-user-menu-item>
+			<ui5-user-menu-item icon="globe" text="Language" data-id="single-select" show-selection>
+				<ui5-user-menu-item-group check-mode="Single">
+					<ui5-user-menu-item text="English" data-id="single-select-item1" checked></ui5-user-menu-item>
+					<ui5-user-menu-item text="Deutsch" data-id="single-select-item2"></ui5-user-menu-item>
+				</ui5-user-menu-item-group>
+			</ui5-user-menu-item>
+		</ui5-user-menu>
+
+        <ui5-side-navigation id="side-navigation" class="sideNavigation" slot="sideContent" accessible-name="Main">
+            <ui5-side-navigation-item text="Home" icon="home" selected></ui5-side-navigation-item>
+            <ui5-side-navigation-item text="Favorites" expanded icon="favorite-list" unselectable>
+                <ui5-side-navigation-sub-item text="My Accounts"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="My Orders"></ui5-side-navigation-sub-item>
+            </ui5-side-navigation-item>
+            <ui5-side-navigation-item text="Customer Management" icon="account" expanded unselectable>
+                <ui5-side-navigation-sub-item text="Contacts"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="Companies"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="Partners"></ui5-side-navigation-sub-item>
+            </ui5-side-navigation-item>
+            <ui5-side-navigation-item text="Sales" icon="crm-sales" expanded unselectable>
+                <ui5-side-navigation-sub-item text="Leads"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="Opportunuties"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="Quotes"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="Orders"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="Invoices"></ui5-side-navigation-sub-item>
+            </ui5-side-navigation-item>
+            <ui5-side-navigation-item text="Products" icon="s4hana" expanded unselectable>
+                <ui5-side-navigation-sub-item text="Product Catalog"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="Pricing"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="Inventory Management"></ui5-side-navigation-sub-item>
+            </ui5-side-navigation-item>
+            <ui5-side-navigation-item text="Marketing" icon="business-by-design" expanded unselectable>
+                <ui5-side-navigation-sub-item text="Campaigns"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="E-Mail Marketing"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="Marketing Automation"></ui5-side-navigation-sub-item>
+            </ui5-side-navigation-item>
+            <ui5-side-navigation-item text="Reports" icon="manager-insight" expanded unselectable>
+                <ui5-side-navigation-sub-item text="Sales Reports"></ui5-side-navigation-sub-item>
+                <ui5-side-navigation-sub-item text="Customer Reports"></ui5-side-navigation-sub-item>
+            </ui5-side-navigation-item>
+            <ui5-side-navigation-item slot="fixedItems" id="quick-create" text="Quick Create" icon="add" design="Action" unselectable></ui5-side-navigation-item>
+            <ui5-side-navigation-item slot="fixedItems" text="Product Settings" icon="settings"></ui5-side-navigation-item>
+        </ui5-side-navigation>
+
+        <div class="mainContent">
+            <ui5-title id="content-title">Home</ui5-title>
+            <br />
+            <ui5-text>
+                Content...
+            </ui5-text>
+        </div>
+    </ui5-navigation-layout>
+
+    <ui5-dialog id="quick-create-dialog" class="quickCreateDialog" header-text="Create New Item" draggable resizable>
+        <ui5-text>Create new item...</ui5-text>
+        <ui5-bar slot="footer" design="Footer">
+            <ui5-button slot="endContent" design="Emphasized">Create</ui5-button>
+            <ui5-button slot="endContent" id="quick-create-dialog-close">Close</ui5-button>
+        </ui5-bar>
+    </ui5-dialog>
+
+    <ui5-responsive-popover
+		id="popover-with-notifications"
+		placement="Bottom"
+		class="notificationsPopover"
+		horizontal-align="End">
+		<div class="notificationsPopoverHeader" slot="header">
+			<ui5-bar class="notificationsPopoverBar"
+					 design="Header">
+				<ui5-title level="H5" slot="startContent">Notifications</ui5-title>
+				<ui5-button id="clear-all" design="Transparent" slot="endContent">Clear All</ui5-button>
+				<ui5-button id="btn-sort" design="Transparent" icon="sort" tooltip="Sort" slot="endContent"></ui5-button>
+				<ui5-button design="Transparent" icon="action-settings" tooltip="Go to settings" slot="endContent"></ui5-button>
+			</ui5-bar>
+		</div>
+
+		<ui5-notification-list class="notificationsPopoverList">
+			<ui5-li-notification-group id="notificationsListGroupGrowing"
+									   title-text="Today"
+									   loading-delay="0"
+									   growing="Button">
+				<ui5-li-notification title-text="Start Your Day with Your Sales Target!"
+									 show-close>
+					<ui5-avatar icon="crm-sales" color-scheme="Accent10" shape="Square" size="XS" slot="avatar"></ui5-avatar>
+					<span slot="footnotes">Sales</span>
+					<span slot="footnotes">11:13</span>
+					<ui5-menu slot="menu">
+						<ui5-menu-item text="Unsubscribe"></ui5-menu-item>
+					</ui5-menu>
+					Good morning! Don’t forget your daily sales target is $2,000, which needs to be fulfilled by the end of the business day. Let’s make it a great sales day!
+				</ui5-li-notification>
+				<ui5-li-notification title-text="Upcoming Client Meeting Reminder"
+									importance="Important"
+									show-close>
+					<ui5-avatar icon="crm-sales" color-scheme="Accent10" shape="Square" size="XS" slot="avatar"></ui5-avatar>
+					<span slot="footnotes">Sales</span>
+					<span slot="footnotes">11:05</span>
+					<ui5-menu slot="menu">
+						<ui5-menu-item text="Open in calendar"></ui5-menu-item>
+						<ui5-menu-item text="Unsubscribe"></ui5-menu-item>
+					</ui5-menu>
+					You have a client meeting scheduled at 3 PM today with Acme Corp. Location: Zoom - link in calendar.
+				</ui5-li-notification>
+				<ui5-li-notification title-text="Follow-Up Needed for Prospect"
+									 show-close>
+					<ui5-avatar icon="crm-sales" color-scheme="Accent10" shape="Square" size="XS" slot="avatar"></ui5-avatar>
+					<span slot="footnotes">Sales</span>
+					<span slot="footnotes">11:00</span>
+					<ui5-menu slot="menu">
+						<ui5-menu-item text="Follow-up meeting"></ui5-menu-item>
+						<ui5-menu-item text="Unsubscribe"></ui5-menu-item>
+					</ui5-menu>
+					Reminder to follow up with John Doe from XYZ Ltd. Discuss the proposal sent last week.
+				</ui5-li-notification>
+				<ui5-li-notification title-text="Budget Report Submission Deadline Approaching"
+									importance="Important"
+									show-close>
+					<ui5-avatar icon="expense-report" color-scheme="Accent1" shape="Square" size="XS" slot="avatar"></ui5-avatar>
+					<span slot="footnotes">Accountant</span>
+					<span slot="footnotes">10:15</span>
+					<ui5-menu slot="menu">
+						<ui5-menu-item text="Unsubscribe"></ui5-menu-item>
+					</ui5-menu>
+					Reminder: The deadline to submit this quarter’s budget report is this Friday.
+				</ui5-li-notification>
+				<ui5-li-notification title-text="Urgent: Expense Claims Pending Your Approval"
+									importance="Important"
+									show-close>
+					<ui5-avatar icon="expense-report" color-scheme="Accent1" shape="Square" size="XS" slot="avatar"></ui5-avatar>
+					<span slot="footnotes">Notification</span>
+					<span slot="footnotes">09:30</span>
+					<ui5-menu slot="menu">
+						<ui5-menu-item text="Unsubscribe"></ui5-menu-item>
+					</ui5-menu>
+					You have 5 pending expense claims awaiting your approval. Please review them by EOD.
+				</ui5-li-notification>
+				<ui5-li-notification title-text="Monthly Reconciliation Process Begins Next Week"
+									 show-close>
+					<ui5-avatar icon="expense-report" color-scheme="Accent1" shape="Square" size="XS" slot="avatar"></ui5-avatar>
+					<span slot="footnotes">Accountant</span>
+					<span slot="footnotes">09:30</span>
+					<ui5-menu slot="menu">
+						<ui5-menu-item text="Unsubscribe"></ui5-menu-item>
+					</ui5-menu>
+					Just a heads-up that we will begin the financial reconciliation process for this month next Monday.
+				</ui5-li-notification>
+			</ui5-li-notification-group>
+
+			<ui5-li-notification-group title-text="Yesterday" collapsed>
+				<ui5-li-notification title-text="New Sales Lead Assigned"
+									 show-close>
+					<ui5-avatar icon="crm-sales" color-scheme="Accent10" shape="Square" size="XS" slot="avatar"></ui5-avatar>
+					<span slot="footnotes">Sales</span>
+					<span slot="footnotes">1 Day</span>
+					<ui5-menu slot="menu">
+						<ui5-menu-item text="Unsubscribe"></ui5-menu-item>
+					</ui5-menu>
+					A new lead, Jane Smith from Innovative Tech, has been assigned to you. Contact details in CRM.
+				</ui5-li-notification>
+				<ui5-li-notification title-text=" Reminder: Submit Your EOD Sales Report"
+									 show-close>
+					<ui5-avatar icon="crm-sales" color-scheme="Accent10" shape="Square" size="XS" slot="avatar"></ui5-avatar>
+					<span slot="footnotes">Sales</span>
+					<span slot="footnotes">1 Day</span>
+					<ui5-menu slot="menu">
+						<ui5-menu-item text="Unsubscribe"></ui5-menu-item>
+					</ui5-menu>
+					Please submit your end-of-day sales report through the portal before logging off today.
+			</ui5-li-notification>
+			<ui5-li-notification title-text="Tax Filing Deadline Reminder"
+								 show-close>
+				<ui5-avatar icon="expense-report" color-scheme="Accent1" shape="Square" size="XS" slot="avatar"></ui5-avatar>
+				<span slot="footnotes">Accountant</span>
+				<span slot="footnotes">1 Day</span>
+				<ui5-menu slot="menu">
+					<ui5-menu-item text="Unsubscribe"></ui5-menu-item>
+				</ui5-menu>
+				Reminder: The tax filing deadline for this quarter is approaching in two weeks.
+			</ui5-li-notification>
+			<ui5-li-notification title-text=" Invoice Processing Completed"
+								 show-close>
+				<ui5-avatar icon="expense-report" color-scheme="Accent1" shape="Square" size="XS" slot="avatar"></ui5-avatar>
+				<span slot="footnotes">Notification</span>
+				<span slot="footnotes">1 Day</span>
+				<ui5-menu slot="menu">
+					<ui5-menu-item text="Unsubscribe"></ui5-menu-item>
+				</ui5-menu>
+				All invoices for this month have been successfully processed and payments scheduled.
+			</ui5-li-notification>
+			</ui5-li-notification-group>
+		</ui5-notification-list>
+	</ui5-responsive-popover>
+	<ui5-menu header-text="Sort By" id="sort-menu">
+		<ui5-menu-item text="Date"></ui5-menu-item>
+		<ui5-menu-item text="Importance"></ui5-menu-item>
+	</ui5-menu>
+
+	<ui5-dialog id="clear-all-dialog" header-text="Clear All Notifications">
+		<ui5-text>Are you sure you want to clear all the notifications?</ui5-text>
+		<ui5-bar slot="footer" design="Footer">
+			<ui5-button id="clear-all-action" class="dialogCloser" design="Emphasized" slot="endContent"
+				style="min-width: 4rem;">OK</ui5-button>
+			<ui5-button class="dialogCloser" slot="endContent"
+				style="min-width: 4rem;">Cancel</ui5-button>
+		</ui5-bar>
+	</ui5-dialog>
+
+
+	<ui5-user-settings-dialog id="settings" header-text="Settings" show-search-field>
+		<ui5-user-settings-item icon="user-settings" text="User Account" tooltip="User Account" header-text="User Account" selected>
+			<ui5-user-settings-account-view show-manage-account="true">
+				<ui5-user-menu-account slot="account"
+									   avatar-src="../assets/images/avatars/man_avatar_3.png"
+									   title-text="Alain Chevalier"
+									   subtitle-text="alian.chevalier@sap.com"
+									   description="Delivery Manager, SAP SE"
+									   selected>
+				</ui5-user-menu-account>
+				<ui5-label for="reset-all-button">Personalization</ui5-label><br/>
+				<ui5-button id="reset-all-button">Reset All Personalization</ui5-button>
+				<ui5-panel fixed class="ua-panel">
+					<ui5-text>
+						Reset your personalization settings for the launchpad (such as theme, language, user activities, and home page content).
+					</ui5-text>
+				</ui5-panel>
+
+			</ui5-user-settings-account-view>
+		</ui5-user-settings-item>
+
+		<ui5-user-settings-item icon="palette" text="Appearance" tooltip="Appearance" header-text="Appearance">
+			<ui5-user-settings-appearance-view text="Themes">
+				<div slot="additionalContent">
+					<div class="ui5-user-settings-appearance-view-additional-content-header">
+						<ui5-text id="touch-input-label">Optimize for Touch Input</ui5-text>
+						<ui5-switch accessible-name-ref="touch-input-label"></ui5-switch>
+					</div>
+					<ui5-text class="ui5-user-settings-appearance-view-additional-content-description">
+						Increases the size and spacing of controls to allow you to interact with them more easily using your fingertip.
+						This is useful for hybrid devices that combine touch and mouse events.
+					</ui5-text>
+				</div>
+				<ui5-user-settings-appearance-view-group header-text="Horizon">
+					<ui5-user-settings-appearance-view-item item-key="sap_horizon" text="Morning Horizon" selected></ui5-user-settings-appearance-view-item>
+					<ui5-user-settings-appearance-view-item item-key="sap_horizon_dark" text="Evening Horizon"></ui5-user-settings-appearance-view-item>
+					<ui5-user-settings-appearance-view-item item-key="sap_horizon_hcb" text="Horizon High Contrast Black"></ui5-user-settings-appearance-view-item>
+					<ui5-user-settings-appearance-view-item item-key="sap_horizon_hcw" text="Horizon High Contrast White"></ui5-user-settings-appearance-view-item>
+				</ui5-user-settings-appearance-view-group>
+				<ui5-user-settings-appearance-view-group header-text="Quartz">
+					<ui5-user-settings-appearance-view-item item-key="sap_fiori_3" text="Quartz Light"></ui5-user-settings-appearance-view-item>
+					<ui5-user-settings-appearance-view-item item-key="sap_fiori_3_dark" text="Quartz Dark"></ui5-user-settings-appearance-view-item>
+					<ui5-user-settings-appearance-view-item item-key="sap_fiori_3_hcb" text="Quartz High Contrast Black"></ui5-user-settings-appearance-view-item>
+					<ui5-user-settings-appearance-view-item item-key="sap_fiori_3_hcw" text="Quartz High Contrast White"></ui5-user-settings-appearance-view-item>
+				</ui5-user-settings-appearance-view-group>
+			</ui5-user-settings-appearance-view>
+		</ui5-user-settings-item>
+
+		<ui5-user-settings-item text="Language and Region" tooltip="Language and Region" header-text="Language and Region">
+			<ui5-user-settings-view>
+				<ui5-message-strip id="language-region-strip" design="Information" hide-close-button>
+					Close to apply your chosen language – the page will reload.
+				</ui5-message-strip>
+				<div class="language-region-form">
+					<div class="language-region-row">
+						<ui5-label for="language" show-colon>Display Language</ui5-label>
+						<ui5-select id="language">
+							<ui5-option>Browser Language</ui5-option>
+							<ui5-option>English (United Kingdom)</ui5-option>
+							<ui5-option selected>English (United States)</ui5-option>
+							<ui5-option>French (France)</ui5-option>
+							<ui5-option>French (Canada)</ui5-option>
+							<ui5-option>German (Germany)</ui5-option>
+							<ui5-option>German (Switzerland)</ui5-option>
+							<ui5-option>Japanese</ui5-option>
+							<ui5-option>Portuguese (Brazil)</ui5-option>
+							<ui5-option>Simplified Chinese (China)</ui5-option>
+							<ui5-option>Spanish (Mexico)</ui5-option>
+							<ui5-option>Spanish (Spain)</ui5-option>
+						</ui5-select>
+					</div>
+					<div class="language-region-row">
+						<ui5-label for="region" show-colon>Region</ui5-label>
+						<ui5-select id="region">
+							<ui5-option>United Kingdom</ui5-option>
+							<ui5-option selected>United States</ui5-option>
+							<ui5-option>France</ui5-option>
+							<ui5-option>Canada</ui5-option>
+							<ui5-option>Germany</ui5-option>
+							<ui5-option>Switzerland</ui5-option>
+							<ui5-option>Japan</ui5-option>
+							<ui5-option>Brazil</ui5-option>
+							<ui5-option>China</ui5-option>
+							<ui5-option>Mexico</ui5-option>
+							<ui5-option>Spain</ui5-option>
+						</ui5-select>
+					</div>
+					<div class="language-region-row">
+						<ui5-label for="dateFormat" show-colon>Date Format</ui5-label>
+						<ui5-select id="dateFormat">
+							<ui5-option>MM/DD/YYYY</ui5-option>
+							<ui5-option selected>MM.DD.YYYY</ui5-option>
+							<ui5-option>MM-DD-YYYY</ui5-option>
+							<ui5-option>DD/MM/YYYY</ui5-option>
+							<ui5-option>DD.MM.YYYY</ui5-option>
+							<ui5-option>DD-MM-YYYY</ui5-option>
+							<ui5-option>YYYY/MM/DD</ui5-option>
+							<ui5-option>YYYY.MM.DD</ui5-option>
+							<ui5-option>YYYY-MM-DD</ui5-option>
+						</ui5-select>
+					</div>
+					<div class="language-region-row">
+						<ui5-label for="timeFormat" show-colon>Time Format</ui5-label>
+						<ui5-select id="timeFormat">
+							<ui5-option>24 Hour</ui5-option>
+							<ui5-option selected>12 Hour</ui5-option>
+						</ui5-select>
+					</div>
+					<div class="language-region-row">
+						<ui5-label for="timeZone" show-colon>Time Zone</ui5-label>
+						<ui5-select id="timeZone">
+							<ui5-option>Pacific Time (UTC -08:00)</ui5-option>
+							<ui5-option>Mountain Time (UTC -07:00)</ui5-option>
+							<ui5-option>Central Time (UTC -06:00)</ui5-option>
+							<ui5-option selected>Eastern Standard Time (UTC -05:00)</ui5-option>
+							<ui5-option>Atlantic Time (UTC -04:00)</ui5-option>
+							<ui5-option>Greenwich Mean Time (UTC +00:00)</ui5-option>
+							<ui5-option>Central European Time (UTC +01:00)</ui5-option>
+							<ui5-option>India Standard Time (UTC +05:30)</ui5-option>
+							<ui5-option>Japan Standard Time (UTC +09:00)</ui5-option>
+						</ui5-select>
+					</div>
+					<div class="language-region-row">
+						<ui5-label for="currency" show-colon>Currency</ui5-label>
+						<ui5-select id="currency">
+							<ui5-option selected>USD – United States Dollar</ui5-option>
+							<ui5-option>EUR – Euro</ui5-option>
+							<ui5-option>GBP – British Pound</ui5-option>
+							<ui5-option>JPY – Japanese Yen</ui5-option>
+							<ui5-option>CHF – Swiss Franc</ui5-option>
+							<ui5-option>CAD – Canadian Dollar</ui5-option>
+							<ui5-option>AUD – Australian Dollar</ui5-option>
+							<ui5-option>CNY – Chinese Yuan Renminbi</ui5-option>
+							<ui5-option>INR – Indian Rupee</ui5-option>
+						</ui5-select>
+					</div>
+					<div class="language-region-row">
+						<ui5-label for="numberFormat" show-colon>Number Format</ui5-label>
+						<ui5-select id="numberFormat">
+							<ui5-option>1.234,56</ui5-option>
+							<ui5-option selected>1,234.56</ui5-option>
+							<ui5-option>1 234,56</ui5-option>
+							<ui5-option>1'234.56</ui5-option>
+							<ui5-option>1234,56</ui5-option>
+						</ui5-select>
+					</div>
+				</div>
+			</ui5-user-settings-view>
+		</ui5-user-settings-item>
+
+
+		<ui5-user-settings-item icon="iphone" text="SAP Mobile Start Application" tooltip="SAP Mobile Start Application" header-text="SAP Mobile Start Application">
+			<ui5-user-settings-view>
+				<ui5-button id="mobile1-button">iOS</ui5-button>
+				<ui5-button id="mobile2-button">Android</ui5-button>
+			</ui5-user-settings-view>
+
+			<ui5-user-settings-view text="Inner Page" id="mobile-second-page" secondary>
+				<ui5-text>Enable access to your site from the SAP Mobile Start application.</ui5-text>
+				<ui5-button id="mobile-install">Install</ui5-button><ui5-button id="mobile-register">Register</ui5-button>
+				<ui5-text>Scan the QR Code to install the mobile application</ui5-text>
+				<ui5-icon name="qr-code" style="width: 20rem; height: 20rem;"></ui5-icon>
+			</ui5-user-settings-view>
+		</ui5-user-settings-item>
+
+		<ui5-user-settings-item icon="bell" text="Notifications" tooltip="Notifications" header-text="Notifications">
+			<ui5-user-settings-notifications-view id="notifications-main-view">
+				<ui5-message-strip slot="additionalContent" design="Information" hide-close-button>
+					Some settings are managed by your organization. <ui5-link>Learn More</ui5-link>
+				</ui5-message-strip>
+
+				<ui5-user-settings-notifications-view-item slot="headerItems" item-key="allow-notifications" text="Allow Notifications" checked>
+				</ui5-user-settings-notifications-view-item>
+				<ui5-user-settings-notifications-view-item slot="headerItems" item-key="allow-banner-alerts" text="Allow Banner Alerts"
+					byline-text="Switch on Banner for Notifications" checked>
+				</ui5-user-settings-notifications-view-item>
+
+				<ui5-user-settings-notifications-view-group header-text="Sales">
+					<ui5-user-settings-notifications-view-item item-key="sales-order-updates" text="Sales Order Updates" checked navigable>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="sales-order-approvals" text="Sales Order Approvals" navigable>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="sales-order-release" text="Sales Order Release" checked navigable>
+					</ui5-user-settings-notifications-view-item>
+				</ui5-user-settings-notifications-view-group>
+
+				<ui5-user-settings-notifications-view-group header-text="Purchasing">
+					<ui5-user-settings-notifications-view-item item-key="po-approval" text="Purchase Order Approval" checked navigable>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="po-rejection" text="Purchase Order Rejection">
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="po-overdue" text="Purchase Order Overdue" checked navigable>
+					</ui5-user-settings-notifications-view-item>
+				</ui5-user-settings-notifications-view-group>
+			</ui5-user-settings-notifications-view>
+
+			<ui5-user-settings-notifications-view id="allow-notifications" secondary>
+				<ui5-text slot="additionalContent">Control how and where you receive notifications.</ui5-text>
+				<ui5-user-settings-notifications-view-group header-text="Notification Channels">
+					<ui5-user-settings-notifications-view-item item-key="an-panel" text="Notifications Panel"
+						byline-text="Receive notifications through the central notifications panel." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="an-email" text="Email"
+						byline-text="Receive notifications by email." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="an-push" text="Push Notifications"
+						byline-text="Receive notifications instantly on your mobile device.">
+					</ui5-user-settings-notifications-view-item>
+				</ui5-user-settings-notifications-view-group>
+			</ui5-user-settings-notifications-view>
+
+			<ui5-user-settings-notifications-view id="allow-banner-alerts" secondary>
+				<ui5-text slot="additionalContent">Configure banner alert behavior for incoming notifications.</ui5-text>
+				<ui5-user-settings-notifications-view-group header-text="Banner Settings">
+					<ui5-user-settings-notifications-view-item item-key="ab-sound" text="Play Sound"
+						byline-text="Play a sound when a banner alert appears." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="ab-duration" text="Display Duration"
+						byline-text="Choose how long the banner stays on screen.">
+						<ui5-select slot="endContent">
+							<ui5-option selected>5 seconds</ui5-option>
+							<ui5-option>10 seconds</ui5-option>
+							<ui5-option>Until dismissed</ui5-option>
+						</ui5-select>
+					</ui5-user-settings-notifications-view-item>
+				</ui5-user-settings-notifications-view-group>
+			</ui5-user-settings-notifications-view>
+
+			<ui5-user-settings-notifications-view id="sales-order-updates" secondary>
+				<ui5-text slot="additionalContent">Configure how you want to receive Sales Order Updates notifications.</ui5-text>
+				<ui5-user-settings-notifications-view-group header-text="Notification Preferences">
+					<ui5-user-settings-notifications-view-item item-key="sou-panel" text="Notifications Panel"
+						byline-text="Receive notifications through the central notifications panel." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="sou-banner" text="Banner Alerts"
+						byline-text="Receive notifications instantly as a fly-in banner." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="sou-push" text="Push Notifications"
+						byline-text="Receive notifications instantly on your mobile device.">
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="sou-email" text="Email"
+						byline-text="Receive notifications by email." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="sou-frequency" text="Frequency"
+						byline-text="Choose the frequency of receiving a notification.">
+						<ui5-select slot="endContent">
+							<ui5-option selected>Immediate</ui5-option>
+							<ui5-option>Every 15 minutes</ui5-option>
+							<ui5-option>Hourly</ui5-option>
+							<ui5-option>Daily digest</ui5-option>
+						</ui5-select>
+					</ui5-user-settings-notifications-view-item>
+				</ui5-user-settings-notifications-view-group>
+			</ui5-user-settings-notifications-view>
+
+			<ui5-user-settings-notifications-view id="sales-order-approvals" secondary>
+				<ui5-text slot="additionalContent">Configure how you want to receive Sales Order Approvals notifications.</ui5-text>
+				<ui5-user-settings-notifications-view-group header-text="Notification Preferences">
+					<ui5-user-settings-notifications-view-item item-key="soa-panel" text="Notifications Panel"
+						byline-text="Receive notifications through the central notifications panel." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="soa-banner" text="Banner Alerts"
+						byline-text="Receive notifications instantly as a fly-in banner.">
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="soa-push" text="Push Notifications"
+						byline-text="Receive notifications instantly on your mobile device." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="soa-email" text="Email"
+						byline-text="Receive notifications by email." checked>
+					</ui5-user-settings-notifications-view-item>
+				</ui5-user-settings-notifications-view-group>
+			</ui5-user-settings-notifications-view>
+
+			<ui5-user-settings-notifications-view id="sales-order-release" secondary>
+				<ui5-text slot="additionalContent">Configure how you want to receive Sales Order Release notifications.</ui5-text>
+				<ui5-user-settings-notifications-view-group header-text="Notification Preferences">
+					<ui5-user-settings-notifications-view-item item-key="sor-panel" text="Notifications Panel"
+						byline-text="Receive notifications through the central notifications panel." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="sor-email" text="Email"
+						byline-text="Receive notifications by email.">
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="sor-frequency" text="Frequency"
+						byline-text="Choose the frequency of receiving a notification.">
+						<ui5-select slot="endContent">
+							<ui5-option selected>Immediate</ui5-option>
+							<ui5-option>Every 15 minutes</ui5-option>
+							<ui5-option>Daily digest</ui5-option>
+						</ui5-select>
+					</ui5-user-settings-notifications-view-item>
+				</ui5-user-settings-notifications-view-group>
+			</ui5-user-settings-notifications-view>
+
+			<ui5-user-settings-notifications-view id="po-approval" secondary>
+				<ui5-text slot="additionalContent">Approval-specific channels. These settings apply only to Purchase Order Approval notifications.</ui5-text>
+				<ui5-user-settings-notifications-view-group header-text="Approver Preferences">
+					<ui5-user-settings-notifications-view-item item-key="po-approval-mobile" text="Push to mobile"
+						byline-text="Approve or reject directly from your device." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="po-approval-summary" text="Daily summary email"
+						byline-text="Receive one email per day with all pending approvals.">
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="po-approval-delegation" text="Delegation"
+						byline-text="Route approvals to a delegate when you are out of office.">
+					</ui5-user-settings-notifications-view-item>
+				</ui5-user-settings-notifications-view-group>
+			</ui5-user-settings-notifications-view>
+
+			<ui5-user-settings-notifications-view id="po-rejection" secondary>
+				<ui5-text slot="additionalContent">Configure how you want to receive Purchase Order Rejection notifications.</ui5-text>
+				<ui5-user-settings-notifications-view-group header-text="Notification Preferences">
+					<ui5-user-settings-notifications-view-item item-key="por-panel" text="Notifications Panel"
+						byline-text="Receive notifications through the central notifications panel.">
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="por-email" text="Email"
+						byline-text="Receive notifications by email." checked>
+					</ui5-user-settings-notifications-view-item>
+				</ui5-user-settings-notifications-view-group>
+			</ui5-user-settings-notifications-view>
+
+			<ui5-user-settings-notifications-view id="po-overdue" secondary>
+				<ui5-text slot="additionalContent">Configure how you want to receive Purchase Order Overdue notifications.</ui5-text>
+				<ui5-user-settings-notifications-view-group header-text="Notification Preferences">
+					<ui5-user-settings-notifications-view-item item-key="poo-panel" text="Notifications Panel"
+						byline-text="Receive notifications through the central notifications panel." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="poo-banner" text="Banner Alerts"
+						byline-text="Receive notifications instantly as a fly-in banner." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="poo-push" text="Push Notifications"
+						byline-text="Receive notifications instantly on your mobile device." checked>
+					</ui5-user-settings-notifications-view-item>
+					<ui5-user-settings-notifications-view-item item-key="poo-email" text="Email"
+						byline-text="Receive notifications by email." checked>
+					</ui5-user-settings-notifications-view-item>
+				</ui5-user-settings-notifications-view-group>
+			</ui5-user-settings-notifications-view>
+		</ui5-user-settings-item>
+
+		<ui5-user-settings-item icon="reset" slot="fixedItems" text="Reset Settings" tooltip="Reset Settings" header-text="Reset Settings">
+			<ui5-user-settings-view text="Reset Personalization">
+				<ui5-button id="resetPersonalization">Reset Personalization content</ui5-button>
+				<ui5-toast id="toastReset">Changes Reset.</ui5-toast>
+			</ui5-user-settings-view>
+			<ui5-user-settings-view text="Reset All Settings">
+				<ui5-button id="resetAll">Reset All Settings content</ui5-button>
+				<ui5-toast id="toastResetAll">All changes Reset.</ui5-toast>
+			</ui5-user-settings-view>
+		</ui5-user-settings-item>
+	</ui5-user-settings-dialog>
+
+
+	<!-- playground-fold -->
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
+<!-- playground-fold-end -->

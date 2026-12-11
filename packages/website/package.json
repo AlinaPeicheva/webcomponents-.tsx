@@ -1,0 +1,78 @@
+{
+  "name": "@ui5/webcomponents-website",
+  "version": "2.29.0",
+  "private": true,
+  "scripts": {
+    "generate-local-cdn": "rimraf ./local-cdn && node ./build-scripts/local-cdn.mjs",
+    "check-components-pages": "node ./build-scripts/check-components-pages.mjs",
+    "generate-api-reference": "yarn check-components-pages && node ./build-scripts/clean-components.mjs && node ./build-scripts/api-reference-generation/index.mjs",
+    "generate-documentation": "rimraf ./docs/docs && node ./build-scripts/documentation-generation/index.mjs",
+    "generate-icons": "rimraf ./icons && rimraf ./icons-tnt && rimraf ./icons-business-suite && node ./build-scripts/icons-generation/index.mjs",
+    "generate-illustrations": "rimraf ./illustrations && rimraf ./illustrations-tnt && node ./build-scripts/illustrations-generation/index.mjs",
+    "generate-llms-txt": "node ./build-scripts/llms-txt-generation/index.mjs",
+    "generate-local-env": "yarn generate-api-reference && yarn generate-documentation && yarn generate-icons && yarn generate-illustrations && yarn generate-llms-txt",
+    "generate-production-env": "yarn generate-local-env && rimraf ./static/pages && rimraf ./static/assets && yarn copy:pages:compat && yarn copy:pages:ai && yarn copy:pages:fiori && yarn copy:pages:base && yarn copy:pages:main",
+    "docusaurus": "docusaurus",
+    "start": "yarn generate-local-cdn && yarn generate-local-env && docusaurus start",
+    "build": "yarn generate-production-env && docusaurus build",
+    "build:with:cdn": "yarn generate-local-cdn && yarn build",
+    "copy:pages:compat": "copy-and-watch \"../compat/dist/assets/**/*\" \"./static/assets/\" && copy-and-watch \"../compat/dist/test/pages/**/*\" \"./static/packages/compat/test/pages/\"",
+    "copy:pages:ai": "copy-and-watch \"../ai/dist/assets/**/*\" \"./static/assets/\" && copy-and-watch \"../ai/dist/test/pages/**/*\" \"./static/packages/ai/test/pages/\"",
+    "copy:pages:main": "copy-and-watch \"../main/dist/assets/**/*\" \"./static/assets/\" && copy-and-watch \"../main/dist/test/pages/**/*\" \"./static/packages/main/test/pages/\"",
+    "copy:pages:fiori": "copy-and-watch \"../fiori/dist/assets/**/*\" \"./static/assets/\" && copy-and-watch \"../fiori/dist/test/pages/**/*\" \"./static/packages/fiori/test/pages/\"",
+    "copy:pages:base": "copy-and-watch \"../base/dist/assets/**/*\" \"./static/assets/\" && copy-and-watch \"../base/dist/test/pages/**/*\" \"./static/packages/base/test/pages/\"",
+    "swizzle": "docusaurus swizzle",
+    "deploy": "docusaurus deploy",
+    "clear": "docusaurus clear",
+    "serve": "docusaurus serve",
+    "write-translations": "docusaurus write-translations",
+    "write-heading-ids": "docusaurus write-heading-ids",
+    "typecheck": "tsc",
+    "typecheck:samples": "cd docs/_samples && tsc --noEmit",
+    "ci:build": "yarn build",
+    "ci:build:nightly": "yarn build:with:cdn",
+    "ci:build:preview": "yarn build:with:cdn"
+  },
+  "dependencies": {
+    "@babel/standalone": "^7.24.0",
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@mdx-js/react": "^3.0.0",
+    "@monaco-editor/react": "^4.6.0",
+    "clsx": "^2.0.0",
+    "docusaurus-lunr-search": "^3.3.2",
+    "dotenv": "^16.4.5",
+    "monaco-editor": "^0.47.0",
+    "playground-elements": "patch:playground-elements@npm%3A0.18.1#~/.yarn/patches/playground-elements-npm-0.18.1-d292eadd94.patch",
+    "prism-react-renderer": "^2.3.0",
+    "raw-loader": "^4.0.2",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "rimraf": "^6.1.3",
+    "tarts": "^2.0.1"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "copy-and-watch": "^0.1.5",
+    "dotenv-cli": "^7.4.1",
+    "pako": "^2.1.0",
+    "typescript": "~5.6.2"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "packages": [
+    "packages/ai",
+    "packages/theming",
+    "packages/base",
+    "packages/localization",
+    "packages/main",
+    "packages/fiori",
+    "packages/icons",
+    "packages/icons-business-suite",
+    "packages/icons-tnt",
+    "packages/tools",
+    "packages/website",
+    "packages/create-package",
+    "packages/compat"
+  ],
+  "version": "2.29.0",
+  "command": {
+    "publish": {
+      "allowBranch": "*",
+      "conventionalCommits": true,
+      "verifyAccess": false,
+      "preid": "rc",
+      "preDistTag": "next"
+    },
+    "version": {
+      "allowBranch": "*",
+      "message": "chore(release): publish %s [ci skip]",
+      "conventionalCommits": true,
+      "verifyAccess": false,
+      "preid": "rc"
+    }
+  },
+  "npmClient": "yarn",
+  "$schema": "node_modules/lerna/schemas/lerna-schema.json"
+}

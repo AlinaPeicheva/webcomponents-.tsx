@@ -1,0 +1,122 @@
+<!-- playground-fold -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample</title>
+</head>
+
+<body style="background-color: var(--sapBackgroundColor)">
+    <!-- playground-fold-end -->
+
+    <ui5-label show-colon>Form Layout</ui5-label><ui5-text>S1 M3 L4 XL4</ui5-text></br>
+    <ui5-label show-colon>Label Span</ui5-label><ui5-text>S12 M12 L12 XL4</ui5-text></br>
+    <ui5-label show-colon>Page Size</ui5-label><ui5-text id="txtLayout">L</ui5-text>
+    <ui5-slider id="slider" value="69"></ui5-slider>
+
+    <div id="container" style="max-width: 1500px; width: 1035px; overflow-x: auto">
+
+        <ui5-form header-text="Supplier" layout="S1 M3 L4 XL4" label-span="S12 M12 L12 XL4">
+
+            <ui5-form-group header-text="Address">
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Name</ui5-label>
+                    <ui5-text>Red Point Stores</ui5-text>
+                </ui5-form-item>
+                
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>ZIP Code/City</ui5-label>
+                    <ui5-text>411 Maintown</ui5-text>
+                </ui5-form-item>
+                
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Street</ui5-label>
+                    <ui5-text>Main St 1618</ui5-text>
+                </ui5-form-item>
+
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Country</ui5-label>
+                    <ui5-text>Germany</ui5-text>
+                </ui5-form-item>
+
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>WebSite</ui5-label>
+                    <ui5-link href="sap.com">sap.com</ui5-link>
+                </ui5-form-item>
+            </ui5-form-group>
+
+            <ui5-form-group header-text="Contact">
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Twitter</ui5-label>
+                    <ui5-text>@sap</ui5-text>
+                </ui5-form-item>
+                
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Email</ui5-label>
+                    <ui5-link>john.smith@sap.com</ui5-link>
+                </ui5-form-item>
+                
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Tel</ui5-label>
+                    <ui5-link>+49 6227 747474</ui5-link>
+                </ui5-form-item>
+
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>SMS</ui5-label>
+                    <ui5-link>+49 6227 747474</ui5-link>
+                </ui5-form-item>
+
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Mobile</ui5-label>
+                    <ui5-link href="sap.com">+49 6227 747474</ui5-link>
+                </ui5-form-item>
+
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Pager</ui5-label>
+                    <ui5-link href="sap.com">+49 6227 747474</ui5-link>
+                </ui5-form-item>
+
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Fax</ui5-label>
+                    <ui5-link href="sap.com">+49 6227 747474</ui5-link>
+                </ui5-form-item>
+
+            </ui5-form-group>
+        
+            <ui5-form-group header-text="Other info">
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Name</ui5-label>
+                    <ui5-text>Red Point Stores</ui5-text>
+                </ui5-form-item>
+                
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>ZIP Code/City</ui5-label>
+                    <ui5-text>411 Maintown</ui5-text>
+                </ui5-form-item>
+                
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Street</ui5-label>
+                    <ui5-text>Main St 1618</ui5-text>
+                </ui5-form-item>
+
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>Country</ui5-label>
+                    <ui5-text>Germany</ui5-text>
+                </ui5-form-item>
+
+                <ui5-form-item>
+                    <ui5-label slot="labelContent" show-colon>WebSite</ui5-label>
+                    <ui5-link href="sap.com">sap.com</ui5-link>
+                </ui5-form-item>
+            </ui5-form-group>
+        </ui5-form>
+    </div>
+
+    <!-- playground-fold -->
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
+<!-- playground-fold-end -->

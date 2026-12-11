@@ -1,0 +1,11 @@
+src/generated
+src/**/*.ts
+node_modules/
+test/
+.eslintrc.cjs
+.eslintignore
+main.*js
+config/
+cypress/
+# Include generated consumer guidance in the npm package.
+!llms.txt
