@@ -7103,10 +7103,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sap-theming/theming-base-content@npm:11.36.4":
-  version: 11.36.4
-  resolution: "@sap-theming/theming-base-content@npm:11.36.4"
-  checksum: 10c0/cb12afcde87e2b96da7b967841972538511b34895b4423886935fb8f9c0601647b794aa698e650cf936e473495b016f489abc675c43fc0742ef97c483bae933c
+"@sap-theming/theming-base-content@npm:11.36.5":
+  version: 11.36.5
+  resolution: "@sap-theming/theming-base-content@npm:11.36.5"
+  checksum: 10c0/159e715d080b84de1273b9ac1ba97200705c894c83d2054e2db7ee06408c94238c4d487d03eedab31f2d3194bff994f0971829ac9a0e159350a6e3d58b0f4611
   languageName: node
   linkType: hard
 
@@ -8752,7 +8752,7 @@ __metadata:
     "@custom-elements-manifest/analyzer": "npm:^0.10.10"
     "@lit-labs/ssr-dom-shim": "npm:^1.1.2"
     "@openui5/sap.ui.core": "npm:1.151.0"
-    "@sap-theming/theming-base-content": "npm:11.36.4"
+    "@sap-theming/theming-base-content": "npm:11.36.5"
     "@ui5/cypress-internal": "npm:0.1.0"
     "@ui5/webcomponents-tools": "npm:2.29.0"
     clean-css: "npm:^5.2.2"
@@ -8855,7 +8855,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@ui5/webcomponents-theming@workspace:packages/theming"
   dependencies:
-    "@sap-theming/theming-base-content": "npm:11.36.4"
+    "@sap-theming/theming-base-content": "npm:11.36.5"
     "@ui5/webcomponents-base": "npm:2.29.0"
     "@ui5/webcomponents-tools": "npm:2.29.0"
     globby: "npm:^13.1.1"

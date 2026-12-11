@@ -64,7 +64,7 @@
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "^0.10.10",
     "@openui5/sap.ui.core": "1.151.0",
-    "@sap-theming/theming-base-content": "11.36.4",
+    "@sap-theming/theming-base-content": "11.36.5",
     "@ui5/cypress-internal": "0.1.0",
     "@ui5/webcomponents-tools": "2.29.0",
     "clean-css": "^5.2.2",
